@@ -25,6 +25,90 @@ function updateProgressBar() {
 const siteNav = document.getElementById('siteNav');
 const navLinks = document.querySelectorAll('.site-nav a');
 const sections = document.querySelectorAll('main .block');
+const searchForm = document.getElementById('portfolioSearch');
+const searchInput = document.getElementById('portfolioSearchInput');
+const searchResults = document.getElementById('searchResults');
+
+function normalizeSearchText(text) {
+    return text
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLocaleLowerCase();
+}
+
+function findMatchingSections(query) {
+    const normalizedQuery = normalizeSearchText(query.trim());
+    if (!normalizedQuery) return [];
+
+    return Array.from(sections).filter((section) =>
+        normalizeSearchText(section.textContent).includes(normalizedQuery)
+    );
+}
+
+function renderSearchResults() {
+    const query = searchInput.value.trim();
+    const matches = findMatchingSections(query);
+    sections.forEach((section) => section.classList.remove('is-search-result'));
+    searchResults.replaceChildren();
+
+    if (!query) return matches;
+
+    if (matches.length === 0) {
+        const emptyMessage = document.createElement('p');
+        emptyMessage.className = 'search-empty';
+        emptyMessage.textContent = `No hay resultados para “${query}”.`;
+        searchResults.append(emptyMessage);
+        return matches;
+    }
+
+    const firstMatch = matches[0];
+    const resultLink = document.createElement('a');
+    const heading = firstMatch.querySelector('h2');
+    const excerpt = firstMatch.querySelector('.block__text, .empty-state p, .contact-link');
+    const normalizedQuery = normalizeSearchText(query);
+    const matchingSkills = Array.from(firstMatch.querySelectorAll('.skills-list li')).filter(
+        (row) => normalizeSearchText(row.textContent).includes(normalizedQuery)
+    );
+    const exactSkills = matchingSkills.filter(
+        (row) => normalizeSearchText(row.children[0].textContent.trim()) === normalizedQuery
+    );
+    const relevantSkills = exactSkills.length ? exactSkills : matchingSkills;
+    const headingText = heading ? heading.textContent.trim() : 'Sección';
+    const excerptText = relevantSkills.length
+        ? relevantSkills
+              .map((row) => Array.from(row.children, (item) => item.textContent.trim()).join(' · '))
+              .join(' | ')
+        : excerpt
+          ? excerpt.textContent.trim()
+          : firstMatch.textContent.trim();
+    const resultHeading = document.createElement('span');
+    const resultExcerpt = document.createElement('span');
+
+    resultLink.className = 'search-result';
+    resultLink.href = `#${firstMatch.id}`;
+    resultHeading.className = 'search-result__heading';
+    resultHeading.textContent = headingText;
+    resultExcerpt.className = 'search-result__excerpt';
+    resultExcerpt.textContent = excerptText;
+    resultLink.append(resultHeading, resultExcerpt);
+    resultLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        firstMatch.classList.add('is-search-result');
+        firstMatch.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    searchResults.append(resultLink);
+    firstMatch.classList.add('is-search-result');
+    return matches;
+}
+
+searchInput.addEventListener('input', renderSearchResults);
+searchForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const matches = renderSearchResults();
+    if (matches.length > 0) {
+        matches[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+});
 
 function updateNavVisibility() {
     if (window.scrollY > window.innerHeight * 0.6) {

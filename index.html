@@ -14,24 +14,38 @@
 
     <div class="progress-bar" id="progressBar"></div>
 
-    <nav class="site-nav" id="siteNav">
-        <a href="#sobre-mi">sobre_mi</a>
-        <a href="#projectes">projectes</a>
-        <a href="#contacte">contacte</a>
+    <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+        <a href="#sobre-mi">sobre mí</a>
+        <a href="#habilidades">habilidades</a>
+        <a href="#projectes">proyectos</a>
+        <a href="#formacion">formación</a>
+        <a href="#contacte">contacto</a>
     </nav>
 
     <header class="hero">
         <h1>Soy, Joel Puyo</h1>
         <p class="hero__role">Desarrollador de Apliaciones Multiplataforma</p>
+        <form class="portfolio-search" id="portfolioSearch" role="search">
+            <label class="visually-hidden" for="portfolioSearchInput">Buscar en el portafolio</label>
+            <input
+                id="portfolioSearchInput"
+                name="q"
+                type="search"
+                placeholder="Java, formación, proyectos..."
+                autocomplete="off"
+            >
+            <button type="submit">Buscar</button>
+            <div class="search-results" id="searchResults" aria-live="polite"></div>
+        </form>
     </header>
 
     <main>
 
         <section class="block" id="sobre-mi">
             <p class="block__tag">// sobre mi</p>
-            <h2>Estudiante de DAM2</h2>
+            <h2>Estudiante de DAM</h2>
             <p class="block__text">
-                Soy el Joel, nacido en 2003, procedente de Tarragona 
+                Soy Joel, nacido en 2003, procedente de Tarragona 
                 y me dedico a desarrollar aplicacions multiplataforma.
                 Actualmente estoy cursando el segoundo año de DAM 
                 en el instituto INS Baix Camp, en Reus,
@@ -43,10 +57,14 @@
         <section class="block" id="habilidades">
             <p class="block__tag">// habilidades</p>
             <h2>Habilidades</h2>
-            <p class="block__text">
-                Lore ipsum
-            </p>
-
+            <ul class="skills-list block__text" aria-label="Lenguajes y nivel al finalizar DAM">
+                <li><span>Java</span><span>Intermedio</span></li>
+                <li><span>SQL</span><span>Intermedio</span></li>
+                <li><span>JavaScript</span><span>Básico</span></li>
+                <li><span>HTML</span><span>Intermedio</span></li>
+                <li><span>CSS</span><span>Básico</span></li>
+                <li><span>XML</span><span>Básico</span></li>
+            </ul>
         </section>
 
         <section class="block block--projects" id="projectes">
@@ -73,7 +91,7 @@
             <p class="block__tag">// contacto</p>
             <h2>Contacta conmigo</h2>
             <a class="contact-link" href="mailto:joelpuyoguillem1c@gmail.com">
-                joelpuyoguille1c@gmail.com
+                joelpuyoguillem1c@gmail.com
             </a>
         </section>
 
