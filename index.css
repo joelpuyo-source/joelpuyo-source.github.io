@@ -277,6 +277,10 @@ main {
     border-bottom: none;
 }
 
+.block--projects {
+    border-bottom: none;
+}
+
 .block__tag {
     font-family: var(--font-mono);
     font-size: 13px;
