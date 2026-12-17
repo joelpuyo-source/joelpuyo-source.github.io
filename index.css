@@ -325,62 +325,46 @@ main {
 
 /* ---------- Projects ---------- */
 
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 16px;
+.projects-list {
+    margin: 0;
+    border-top: 1px solid var(--border-soft);
 }
 
-.project-card {
+.project-row {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-height: 280px;
-    padding: 24px;
-    background: var(--bg-panel);
-    border: 1px solid var(--border-soft);
-    border-radius: 4px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-soft);
 }
 
-.project-card__type {
-    margin: 0 0 14px;
-    color: var(--accent);
-    font-size: 12px;
+.project-row__content {
+    min-width: 0;
 }
 
-.project-card h3 {
-    margin: 0 0 12px;
-    font-family: var(--font-display);
-    font-size: 25px;
-    font-weight: 400;
+.project-row h3 {
+    margin: 0 0 8px;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 500;
 }
 
-.project-card__description {
-    margin: 0 0 18px;
+.project-row__description,
+.project-row__technologies {
+    margin: 0;
     color: var(--text-muted);
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.7;
 }
 
-.project-card__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 22px;
-    padding: 0;
-    list-style: none;
+.project-row__technologies {
+    margin-top: 4px;
 }
 
-.project-card__tags li {
-    padding: 5px 8px;
-    border: 1px solid var(--border-soft);
-    border-radius: 3px;
-    color: var(--text-muted);
-    font-size: 11px;
-}
-
-.project-card__link {
-    margin-top: auto;
+.project-row__link {
+    flex: 0 0 auto;
     color: var(--text-primary);
     font-size: 13px;
     text-decoration: none;
@@ -389,14 +373,22 @@ main {
     transition: color 0.2s ease;
 }
 
-.project-card__link:hover,
-.project-card__link:focus-visible {
+.project-row__link:hover,
+.project-row__link:focus-visible {
     color: var(--accent);
 }
 
-.project-card__link:focus-visible {
+.project-row__link:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
+}
+
+@media (max-width: 560px) {
+    .project-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
 }
 
 /* ---------- Contact ---------- */
